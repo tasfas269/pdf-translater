@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daftar-pdf-v1';
+const CACHE_NAME = 'daftar-pdf-v2';
 const ASSETS = [
   './',
   './index.html',
