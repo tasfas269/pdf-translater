@@ -1,0 +1,27 @@
+{
+  "name": "دفتر PDF — محوّل الطلاب",
+  "short_name": "دفتر PDF",
+  "description": "حوّل صور دفترك وملفاتك وملاحظاتك إلى ملف PDF مرتب بضغطة واحدة — سهل وسريع للطلاب",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8ff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
