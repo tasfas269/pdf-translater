@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#ea580c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="دفتر PDF" />
@@ -16,43 +16,39 @@
   <title>دفتر PDF — محوّل الطلاب</title>
   <style>
     :root {
-      --bg: #f5f7ff;
+      --bg: #faf8f6;
       --card: #ffffff;
-      --soft: #f1f4fc;
-      --border: #e3e8f5;
-      --text: #111827;
-      --muted: #5f6b85;
-      --primary: #4f46e5;
-      --primary-2: #7c3aed;
-      --primary-soft: #eef2ff;
-      --success: #059669;
-      --success-soft: #ecfdf5;
-      --danger: #dc2626;
+      --soft: #f5f2ef;
+      --border: #e6e0da;
+      --text: #1c1917;
+      --muted: #5e5650;
+      --primary: #ea580c;
+      --primary-2: #c2410c;
+      --primary-soft: #fff2e8;
+      --success: #15803d;
+      --success-soft: #ecfdf3;
+      --danger: #b91c1c;
       --danger-soft: #fef2f2;
-      --warn: #b45309;
-      --warn-soft: #fffbeb;
-      --shadow: 0 8px 28px rgba(30, 41, 90, 0.08);
-      --radius: 20px;
-      --nav-h: 72px;
+      --shadow: 0 6px 24px rgba(28, 25, 23, 0.06);
+      --radius: 18px;
+      --nav-h: 70px;
     }
 
     html[data-theme="dark"] {
-      --bg: #0c1222;
-      --card: #151e34;
-      --soft: #1d2842;
-      --border: #273454;
-      --text: #f3f6ff;
-      --muted: #9aa8c7;
-      --primary: #6366f1;
-      --primary-2: #8b5cf6;
-      --primary-soft: rgba(99, 102, 241, 0.18);
+      --bg: #13110f;
+      --card: #1c1916;
+      --soft: #26211d;
+      --border: #362f29;
+      --text: #f6f2ee;
+      --muted: #a69c93;
+      --primary: #f97316;
+      --primary-2: #ea580c;
+      --primary-soft: rgba(249, 115, 22, 0.16);
       --success: #34d399;
-      --success-soft: rgba(16, 185, 129, 0.15);
+      --success-soft: rgba(16, 185, 129, 0.14);
       --danger: #f87171;
-      --danger-soft: rgba(239, 68, 68, 0.15);
-      --warn: #fbbf24;
-      --warn-soft: rgba(245, 158, 11, 0.15);
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -69,6 +65,14 @@
 
     body {
       padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 18px);
+    }
+
+    .svg-ico {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
 
     .app {
@@ -95,8 +99,8 @@
     .logo img {
       width: 44px;
       height: 44px;
-      border-radius: 13px;
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.24);
     }
 
     .logo h1 {
@@ -123,15 +127,22 @@
       background: var(--card);
       color: var(--text);
       border-radius: 999px;
-      padding: 8px 12px;
+      padding: 8px 13px;
       font: inherit;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .chip-btn.icon-only {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      justify-content: center;
     }
 
     .chip-btn.accent {
@@ -151,13 +162,13 @@
     .big-action {
       border: none;
       border-radius: var(--radius);
-      padding: 20px 14px;
+      padding: 22px 14px;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       font: inherit;
       box-shadow: var(--shadow);
       transition: transform 0.14s ease, filter 0.14s ease;
@@ -166,7 +177,7 @@
     .big-action:active { transform: scale(0.97); }
 
     .big-action.camera {
-      background: linear-gradient(145deg, var(--primary) 0%, var(--primary-2) 100%);
+      background: linear-gradient(150deg, var(--primary) 0%, var(--primary-2) 100%);
       color: #fff;
     }
 
@@ -177,19 +188,20 @@
     }
 
     .action-circle {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
       display: grid;
       place-items: center;
-      font-size: 26px;
     }
 
-    .big-action.camera .action-circle { background: rgba(255, 255, 255, 0.2); }
+    .action-circle svg { width: 26px; height: 26px; }
+
+    .big-action.camera .action-circle { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .big-action.gallery .action-circle { background: var(--primary-soft); color: var(--primary); }
 
     .big-action strong { font-size: 15px; font-weight: 800; }
-    .big-action span { font-size: 11.5px; opacity: 0.85; }
+    .big-action span { font-size: 11.5px; opacity: 0.88; }
     .big-action.gallery span { color: var(--muted); }
 
     /* Cards */
@@ -216,7 +228,7 @@
       margin: 0;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .badge {
@@ -239,7 +251,7 @@
       padding: 4px 6px;
     }
 
-    /* Empty State Hint */
+    /* Empty State Guide */
     .tip-card {
       background: var(--card);
       border: 1.5px dashed var(--border);
@@ -265,8 +277,8 @@
     .step {
       flex: 1;
       background: var(--soft);
-      border-radius: 14px;
-      padding: 10px 6px;
+      border-radius: 13px;
+      padding: 11px 6px;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--text);
@@ -275,7 +287,7 @@
     .step .num {
       width: 24px;
       height: 24px;
-      margin: 0 auto 5px;
+      margin: 0 auto 6px;
       border-radius: 50%;
       background: var(--primary);
       color: #fff;
@@ -299,7 +311,7 @@
       padding: 9px;
       background: var(--soft);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 14px;
     }
 
     .thumb {
@@ -312,7 +324,9 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      font-size: 24px;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
       position: relative;
     }
 
@@ -327,7 +341,7 @@
       position: absolute;
       top: 3px;
       right: 3px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(28, 25, 23, 0.82);
       color: #fff;
       font-size: 10px;
       font-weight: 800;
@@ -360,8 +374,8 @@
 
     .mini-btns {
       display: flex;
-      gap: 4px;
-      margin-top: 6px;
+      gap: 5px;
+      margin-top: 7px;
       flex-wrap: wrap;
     }
 
@@ -372,7 +386,7 @@
       border-radius: 9px;
       height: 30px;
       min-width: 30px;
-      padding: 0 8px;
+      padding: 0 9px;
       font: inherit;
       font-size: 12px;
       font-weight: 700;
@@ -380,10 +394,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
     }
 
+    .mini-btn svg { width: 14px; height: 14px; }
     .mini-btn:disabled { opacity: 0.35; }
     .mini-btn.del { color: var(--danger); }
+    .mini-btn.accent {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
 
     /* Filter & Page Style Pills */
     .label {
@@ -451,19 +472,19 @@
     .cta {
       width: 100%;
       border: none;
-      border-radius: 16px;
+      border-radius: 15px;
       padding: 15px 18px;
       font: inherit;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #fff;
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
-      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.32);
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
       transition: transform 0.14s ease, opacity 0.14s ease;
     }
 
@@ -471,16 +492,16 @@
     .cta:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
 
     .cta.success {
-      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.3);
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.25);
     }
 
     .secondary-btn {
       width: 100%;
       border: 1.5px solid var(--border);
-      background: var(--soft);
+      background: var(--card);
       color: var(--text);
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 12px 14px;
       font: inherit;
       font-size: 14px;
@@ -501,33 +522,32 @@
       padding: 12px;
       background: var(--soft);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 14px;
       margin-bottom: 9px;
     }
 
     .hist-icon {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background: var(--danger-soft);
-      color: var(--danger);
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
       display: grid;
       place-items: center;
-      font-size: 12px;
-      font-weight: 900;
+      font-size: 11.5px;
+      font-weight: 800;
       flex-shrink: 0;
     }
 
     .hist-body { flex: 1; min-width: 0; }
     .hist-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hist-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .hist-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 
-    .hist-actions { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
-
-    /* Result Success Box */
+    /* Result Box */
     .result-box {
       background: var(--success-soft);
-      border: 1.5px solid rgba(5, 150, 105, 0.35);
+      border: 1.5px solid rgba(21, 128, 61, 0.28);
       border-radius: var(--radius);
       padding: 20px 16px;
       text-align: center;
@@ -535,17 +555,18 @@
     }
 
     .result-check {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: var(--success);
       color: #fff;
-      font-size: 28px;
       display: grid;
       place-items: center;
       margin: 0 auto 10px;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28);
+      box-shadow: 0 8px 18px rgba(21, 128, 61, 0.25);
     }
+
+    .result-check svg { width: 26px; height: 26px; }
 
     .result-box h2 { margin: 0 0 4px; font-size: 18px; }
     .result-box p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
@@ -563,7 +584,7 @@
       display: flex;
       justify-content: center;
       z-index: 50;
-      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -6px 22px rgba(28, 25, 23, 0.05);
     }
 
     .bottom-nav-inner {
@@ -581,30 +602,30 @@
       font: inherit;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 6px 4px;
-      border-radius: 14px;
+      padding: 7px 4px;
+      border-radius: 13px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       transition: all 0.14s ease;
     }
 
-    .nav-btn .ico { font-size: 20px; line-height: 1.1; }
+    .nav-btn svg { width: 20px; height: 20px; }
     .nav-btn.active {
       background: var(--primary-soft);
       color: var(--primary);
     }
 
-    /* Notice / Office status */
+    /* Notice */
     .soft-note {
       background: var(--primary-soft);
       color: var(--primary);
-      border-radius: 13px;
+      border-radius: 12px;
       padding: 10px 12px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 12px;
       display: flex;
       align-items: center;
@@ -615,7 +636,7 @@
     .sheet-bg {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.52);
+      background: rgba(19, 17, 15, 0.56);
       backdrop-filter: blur(3px);
       display: none;
       align-items: flex-end;
@@ -629,7 +650,7 @@
       width: 100%;
       max-width: 540px;
       background: var(--card);
-      border-radius: 24px 24px 0 0;
+      border-radius: 22px 22px 0 0;
       padding: 20px 20px calc(22px + env(safe-area-inset-bottom, 0px));
       box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
       animation: slideUp 0.2s ease;
@@ -641,8 +662,8 @@
     }
 
     .sheet-handle {
-      width: 42px;
-      height: 5px;
+      width: 40px;
+      height: 4px;
       border-radius: 999px;
       background: var(--border);
       margin: 0 auto 14px;
@@ -651,13 +672,24 @@
     .sheet h3 { margin: 0 0 10px; font-size: 17px; }
     .guide-step {
       display: flex;
-      gap: 11px;
+      gap: 12px;
       align-items: center;
       background: var(--soft);
-      border-radius: 14px;
-      padding: 11px 13px;
+      border-radius: 13px;
+      padding: 12px 13px;
       margin-bottom: 9px;
       font-size: 13.5px;
+    }
+    .guide-tag {
+      min-width: 56px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
     }
 
     /* Toast */
@@ -666,8 +698,8 @@
       top: calc(16px + env(safe-area-inset-top, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(-16px);
-      background: #111827;
-      color: #fff;
+      background: #1c1917;
+      color: #faf8f6;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
@@ -707,8 +739,11 @@
         </div>
       </div>
       <div class="head-btns">
-        <button type="button" class="chip-btn accent" id="btnInstall">📲 تثبيت</button>
-        <button type="button" class="chip-btn" id="btnTheme" aria-label="تبديل المظهر">🌙</button>
+        <button type="button" class="chip-btn accent" id="btnInstall">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg>
+          <span>تثبيت</span>
+        </button>
+        <button type="button" class="chip-btn icon-only" id="btnTheme" aria-label="تبديل المظهر"></button>
       </div>
     </header>
 
@@ -720,40 +755,53 @@
     <main id="tabConvert">
       <div class="hero-actions">
         <button type="button" class="big-action camera" id="btnCamera">
-          <div class="action-circle">📷</div>
+          <div class="action-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
           <strong>صوّر بالكاميرا</strong>
           <span>دفتر أو ورقة أو لوح</span>
         </button>
         <button type="button" class="big-action gallery" id="btnPickFiles">
-          <div class="action-circle">📁</div>
+          <div class="action-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
           <strong>اختر ملفاتك</strong>
           <span>صور، نصوص، أو مستندات</span>
         </button>
       </div>
 
       <div class="soft-note hidden" id="officeReadyNote">
-        <span>✨</span>
-        <span>ملفات Word و PowerPoint و Excel مدعومة بالكامل الآن!</span>
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>ملفات Word و PowerPoint و Excel مدعومة بالكامل الآن.</span>
       </div>
 
-      <!-- Result Celebration Box -->
+      <!-- Result Box -->
       <section class="result-box hidden" id="resultBox">
-        <div class="result-check">✓</div>
+        <div class="result-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
         <h2>جاهز! ملفك صار PDF</h2>
         <p id="resultMeta"></p>
         <button type="button" class="cta success" id="btnShareResult">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           <span>مشاركة (واتساب / كلاس روم)</span>
         </button>
         <div class="result-grid">
-          <a class="secondary-btn" id="btnDownloadResult" download>⬇️ حفظ الملف</a>
-          <button type="button" class="secondary-btn" id="btnNewJob">➕ تحويل جديد</button>
+          <a class="secondary-btn" id="btnDownloadResult" download>
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>حفظ الملف</span>
+          </a>
+          <button type="button" class="secondary-btn" id="btnNewJob">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>تحويل جديد</span>
+          </button>
         </div>
       </section>
 
       <!-- Empty Friendly Guide -->
       <section class="tip-card" id="emptyTip">
-        <h3>كيف تشتغل؟ سهلة كثير 👇</h3>
-        <p style="margin:0;font-size:13px;">تقدر تجمع عدة صور لصفحات واجبك في ملف PDF واحد مرتّب وترسله مباشرة.</p>
+        <h3>كيف تشتغل؟ سهلة وبسيطة</h3>
+        <p style="margin:0;font-size:13px;">تقدر تجمع عدة صور لصفحات واجبك في ملف PDF واحد مرتب وترسله مباشرة.</p>
         <div class="steps">
           <div class="step"><div class="num">1</div>صوّر أو اختر</div>
           <div class="step"><div class="num">2</div>رتّب الصفحات</div>
@@ -789,7 +837,7 @@
         </div>
 
         <div id="combineModeWrap" class="hidden">
-          <span class="label">كيف بدك الملفات؟</span>
+          <span class="label">طريقة إخراج الملفات</span>
           <div class="pills-row two">
             <button type="button" class="opt-pill active" data-outmode="combine">ملف واحد مرتب</button>
             <button type="button" class="opt-pill" data-outmode="separate">كل ملف لحال</button>
@@ -800,7 +848,7 @@
         <input type="text" class="text-input" id="outputName" placeholder="مثال: واجب الرياضيات" value="ملفي" style="margin-bottom:14px;" />
 
         <button type="button" class="cta" id="btnConvert">
-          <span>حوّل لـ PDF الحين</span>
+          <span>حوّل إلى PDF</span>
         </button>
       </section>
     </main>
@@ -809,7 +857,7 @@
     <main id="tabNote" class="hidden">
       <section class="card">
         <div class="card-head">
-          <h2 class="card-title">✍️ اكتب ملاحظة وحوّلها لـ PDF</h2>
+          <h2 class="card-title">اكتب ملاحظة وحوّلها إلى PDF</h2>
         </div>
         <label class="label" for="noteTitle">العنوان (اختياري)</label>
         <input type="text" class="text-input" id="noteTitle" placeholder="مثال: ملخص درس العلوم" style="margin-bottom:12px;" />
@@ -818,11 +866,11 @@
         <textarea class="textarea" id="noteBody" placeholder="اكتب هنا أو الصق نص الدرس أو إجابتك..."></textarea>
         <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:8px 0 14px;">
           <span id="noteWords">0 كلمة</span>
-          <span>الخط العربي مضبوط تلقائياً ✓</span>
+          <span>الخط العربي مضبوط تلقائياً</span>
         </div>
 
         <button type="button" class="cta" id="btnNoteConvert">
-          <span>حوّل الملاحظة لـ PDF</span>
+          <span>حوّل الملاحظة إلى PDF</span>
         </button>
       </section>
     </main>
@@ -831,7 +879,7 @@
     <main id="tabFiles" class="hidden">
       <section class="card">
         <div class="card-head">
-          <h2 class="card-title">📂 ملفاتي المحوّلة <span class="badge" id="histCount">0</span></h2>
+          <h2 class="card-title">ملفاتي المحوّلة <span class="badge" id="histCount">0</span></h2>
           <button type="button" class="link-btn hidden" id="btnClearHist">مسح السجل</button>
         </div>
         <div id="histList"></div>
@@ -843,15 +891,15 @@
   <nav class="bottom-nav" aria-label="التنقل">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-tab="Convert">
-        <span class="ico">📄</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         <span>تحويل</span>
       </button>
       <button type="button" class="nav-btn" data-tab="Note">
-        <span class="ico">✍️</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         <span>اكتب ملاحظة</span>
       </button>
       <button type="button" class="nav-btn" data-tab="Files">
-        <span class="ico">📂</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
         <span>ملفاتي</span>
       </button>
     </div>
@@ -861,17 +909,17 @@
   <div class="sheet-bg" id="installSheet">
     <div class="sheet">
       <div class="sheet-handle"></div>
-      <h3>📲 ثبّت "دفتر PDF" كتطبيق عتلفونك</h3>
-      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">بيصير له أيقونة على الشاشة الرئيسية وبيفتح بسرعة حتى بدون إنترنت!</p>
+      <h3>تثبيت دفتر PDF على تلفونك</h3>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">يُضاف كأيقونة على الشاشة الرئيسية ويفتح بسرعة حتى بدون إنترنت.</p>
       <div class="guide-step">
-        <span style="font-size:22px;">🍎</span>
-        <div><strong>آيفون (Safari):</strong> اضغط زر المشاركة تحت <strong>⬆️</strong>، بعدين اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.</div>
+        <span class="guide-tag">iPhone</span>
+        <div>في متصفح <strong>Safari</strong> اضغط زر المشاركة بالأسفل، ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.</div>
       </div>
       <div class="guide-step">
-        <span style="font-size:22px;">🤖</span>
-        <div><strong>أندرويد (Chrome):</strong> اضغط الثلاث نقاط فوق <strong>⋮</strong>، بعدين اختر <strong>تثبيت التطبيق</strong> أو <strong>إضافة إلى الشاشة الرئيسية</strong>.</div>
+        <span class="guide-tag">Android</span>
+        <div>في متصفح <strong>Chrome</strong> اضغط القائمة (الثلاث نقاط) بالأعلى، ثم اختر <strong>تثبيت التطبيق</strong> أو <strong>إضافة إلى الشاشة الرئيسية</strong>.</div>
       </div>
-      <button type="button" class="cta" id="btnCloseInstall" style="margin-top:10px;">تمام، فهمت 👍</button>
+      <button type="button" class="cta" id="btnCloseInstall" style="margin-top:10px;">حسناً</button>
     </div>
   </div>
 
@@ -879,17 +927,28 @@
 
   <script src="./pdf-engine.js"></script>
   <script>
+    const ICONS = {
+      moon: '<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      sun: '<svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+      rotate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
+      up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>',
+      down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+      share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+      download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+    };
+
     const OFFICE_EXTS = new Set(['.doc', '.docx', '.docm', '.rtf', '.odt', '.xls', '.xlsx', '.xlsm', '.ods', '.ppt', '.pptx', '.pptm', '.pps', '.ppsx', '.odp']);
     const TEXT_EXTS = new Set(['.txt', '.csv', '.tsv', '.md', '.log']);
 
     const state = {
-      items: [],          // { id, file, name, kind: 'image'|'text'|'office'|'pdf'|'other', thumbUrl, rotate: 0 }
-      filter: 'original', // 'original' | 'clear' | 'bw'
-      pageMode: 'a4',     // 'a4' | 'landscape' | 'full'
-      outMode: 'combine', // 'combine' | 'separate'
+      items: [],
+      filter: 'original',
+      pageMode: 'a4',
+      outMode: 'combine',
       busy: false,
       pcHelper: false,
-      lastResult: null,   // { blob, filename, url, pages }
+      lastResult: null,
       deferredInstall: null,
     };
 
@@ -936,14 +995,14 @@
     function applyTheme(t) {
       document.documentElement.setAttribute('data-theme', t);
       localStorage.setItem('daftar_theme', t);
-      $('btnTheme').textContent = t === 'dark' ? '☀️' : '🌙';
+      $('btnTheme').innerHTML = t === 'dark' ? ICONS.sun : ICONS.moon;
     }
     applyTheme(localStorage.getItem('daftar_theme') || 'light');
     $('btnTheme').addEventListener('click', () => {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
-    // Register Service Worker for offline installable phone app
+    // Service Worker
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -967,7 +1026,7 @@
       if (e.target === $('installSheet')) $('installSheet').classList.remove('open');
     });
 
-    // Check optional PC helper (for full Word/PowerPoint/Excel support on home Wi-Fi)
+    // Check optional PC helper (skip on static hosts to avoid 404)
     async function detectPcHelper() {
       const host = (location.hostname || '').toLowerCase();
       if (host.endsWith('github.io') || host.endsWith('netlify.app') || host.endsWith('vercel.app') || host.endsWith('pages.dev')) {
@@ -986,7 +1045,7 @@
     }
     detectPcHelper();
 
-    // IndexedDB history (saves PDFs locally on the phone)
+    // IndexedDB history
     function openHistoryDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open('daftar_pdf_db', 1);
@@ -1060,7 +1119,7 @@
       $('btnClearHist').classList.toggle('hidden', items.length === 0);
       const wrap = $('histList');
       if (!items.length) {
-        wrap.innerHTML = '<div style="text-align:center;color:var(--muted);padding:26px 10px;font-size:13.5px;">لسّا ما حوّلت أي ملف.<br/>كل ملف بتحوّله بيظهر هنا تلقائياً 😊</div>';
+        wrap.innerHTML = '<div style="text-align:center;color:var(--muted);padding:28px 10px;font-size:13.5px;">لم تحوّل أي ملف بعد.<br/>كل ملف تحوّله سيظهر هنا تلقائياً.</div>';
         return;
       }
       wrap.innerHTML = items.map((it) => {
@@ -1073,9 +1132,9 @@
               <div class="hist-name">${escapeHtml(it.name)}</div>
               <div class="hist-meta">${pagesTxt}${fmtSize(it.size)} • ${dateStr}</div>
               <div class="hist-actions">
-                <button type="button" class="mini-btn" style="background:var(--primary-soft);color:var(--primary);border:none;" onclick="shareHistory('${it.id}')">📤 مشاركة</button>
-                <button type="button" class="mini-btn" onclick="downloadHistory('${it.id}')">⬇️ حفظ</button>
-                <button type="button" class="mini-btn del" onclick="deleteHistoryItem('${it.id}')">🗑️</button>
+                <button type="button" class="mini-btn accent" onclick="shareHistory('${it.id}')">${ICONS.share}<span>مشاركة</span></button>
+                <button type="button" class="mini-btn" onclick="downloadHistory('${it.id}')">${ICONS.download}<span>حفظ</span></button>
+                <button type="button" class="mini-btn del" aria-label="حذف" onclick="deleteHistoryItem('${it.id}')">${ICONS.trash}</button>
               </div>
             </div>
           </div>
@@ -1093,7 +1152,6 @@
           if (err && err.name === 'AbortError') return false;
         }
       }
-      // Fallback: download directly
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1102,7 +1160,7 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      showToast('تم حفظ الملف على جهازك ✓');
+      showToast('تم حفظ الملف على جهازك');
       return false;
     }
 
@@ -1182,7 +1240,7 @@
         }
       }
       renderItems();
-      if (added) showToast(added === 1 ? 'تمت إضافة الملف ✓' : `تمت إضافة ${added} ملفات ✓`);
+      if (added) showToast(added === 1 ? 'تمت إضافة الملف' : `تمت إضافة ${added} ملفات`);
     }
 
     function filterCss() {
@@ -1204,10 +1262,10 @@
 
       const list = $('pagesList');
       list.innerHTML = state.items.map((it, idx) => {
-        const kindEmoji = it.kind === 'office' ? '📘' : it.kind === 'pdf' ? '📕' : it.kind === 'text' ? '📝' : '📄';
+        const kindTag = it.kind === 'office' ? 'DOC' : it.kind === 'pdf' ? 'PDF' : it.kind === 'text' ? 'TXT' : 'FILE';
         const thumbHtml = it.thumbUrl
           ? `<img src="${it.thumbUrl}" alt="" style="transform:rotate(${it.rotate}deg);filter:${filterCss()};" />`
-          : kindEmoji;
+          : kindTag;
         const kindLabel = it.kind === 'image' ? 'صورة' : it.kind === 'office' ? 'مستند' : it.kind === 'text' ? 'ملف نصي' : 'ملف';
         return `
           <div class="page-item">
@@ -1219,9 +1277,9 @@
               <div class="page-name">${escapeHtml(it.name)}</div>
               <div class="page-sub">${kindLabel} • ${fmtSize(it.file.size)}</div>
               <div class="mini-btns">
-                ${it.kind === 'image' ? `<button type="button" class="mini-btn" onclick="rotateItem(${idx})">↻ تدوير</button>` : ''}
-                <button type="button" class="mini-btn" onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
-                <button type="button" class="mini-btn" onclick="moveItem(${idx}, 1)" ${idx === state.items.length - 1 ? 'disabled' : ''}>↓</button>
+                ${it.kind === 'image' ? `<button type="button" class="mini-btn" onclick="rotateItem(${idx})">${ICONS.rotate}<span>تدوير</span></button>` : ''}
+                <button type="button" class="mini-btn" aria-label="لأعلى" onclick="moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>${ICONS.up}</button>
+                <button type="button" class="mini-btn" aria-label="لأسفل" onclick="moveItem(${idx}, 1)" ${idx === state.items.length - 1 ? 'disabled' : ''}>${ICONS.down}</button>
                 <button type="button" class="mini-btn del" onclick="removeItem(${idx})">حذف</button>
               </div>
             </div>
@@ -1301,7 +1359,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Helper: Convert via PC server (used for Word/Excel/PowerPoint or separate mode)
+    // Optional PC server conversion (for Word/Excel/PowerPoint)
     async function convertViaPcServer(items, mode, combinedName) {
       const ids = [];
       for (const it of items) {
@@ -1359,16 +1417,15 @@
             }
             const firstBlob = await (await fetch(okResults[0].downloadUrl)).blob();
             showResult(firstBlob, okResults[0].outputName, 1);
-            showToast(`تم تحويل ${okResults.length} ملفات! شوف قسم "ملفاتي"`);
+            showToast(`تم تحويل ${okResults.length} ملفات وحفظها في ملفاتي`);
           } else {
             const b = await (await fetch(okResults[0].downloadUrl)).blob();
             showResult(b, okResults[0].outputName || outName, state.items.length);
-            showToast('ملفك جاهز 🎉');
+            showToast('تم إنشاء ملف PDF بنجاح');
           }
           return;
         }
 
-        // Pure offline on-phone conversion! (Images, camera photos, text, CSV)
         if (state.outMode === 'separate' && state.items.length > 1) {
           let lastBlob = null;
           let lastName = '';
@@ -1388,7 +1445,7 @@
           }
           if (lastBlob) {
             showResult(lastBlob, lastName, 1);
-            showToast(`تم حفظ ${state.items.length} ملفات في "ملفاتي" 🎉`);
+            showToast(`تم حفظ ${state.items.length} ملفات في قسم ملفاتي`);
           }
         } else {
           const allPages = [];
@@ -1406,14 +1463,14 @@
           }
           const pdfBlob = DaftarPDF.buildPdfFromJpegPages(allPages, { mode: state.pageMode });
           showResult(pdfBlob, outName, allPages.length);
-          showToast('ملفك جاهز 🎉');
+          showToast('تم إنشاء ملف PDF بنجاح');
         }
       } catch (err) {
         showToast(err.message || 'صار خطأ بسيط، حاول مرة ثانية');
       } finally {
         state.busy = false;
         btn.disabled = false;
-        btn.innerHTML = '<span>حوّل لـ PDF الحين</span>';
+        btn.innerHTML = '<span>حوّل إلى PDF</span>';
       }
     });
 
@@ -1428,7 +1485,7 @@
       const body = $('noteBody').value.trim();
       const title = $('noteTitle').value.trim();
       if (!body && !title) {
-        showToast('اكتب شي الأول عشان نحوّله لـ PDF 😊');
+        showToast('اكتب نصاً أولاً لتحويله إلى PDF');
         return;
       }
       const btn = $('btnNoteConvert');
@@ -1438,15 +1495,14 @@
         const pages = DaftarPDF.textToJpegPages(body, { title });
         const blob = DaftarPDF.buildPdfFromJpegPages(pages, { mode: 'a4' });
         const fname = cleanFileName(title || 'ملاحظتي');
-        // Jump to convert tab and show celebration card
         document.querySelector('[data-tab="Convert"]').click();
         showResult(blob, fname, pages.length);
-        showToast('ملاحظتك صارت PDF جاهز 🎉');
+        showToast('تم تحويل الملاحظة إلى PDF');
       } catch (err) {
         showToast('صار خطأ، حاول مرة ثانية');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>حوّل الملاحظة لـ PDF</span>';
+        btn.innerHTML = '<span>حوّل الملاحظة إلى PDF</span>';
       }
     });
   </script>

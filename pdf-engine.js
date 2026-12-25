@@ -346,7 +346,7 @@
       ctx.fillRect(0, 0, W, H);
 
       // Soft top accent bar
-      ctx.fillStyle = '#4f46e5';
+      ctx.fillStyle = '#ea580c';
       ctx.fillRect(0, 0, W, 10);
 
       ctx.direction = isRtl ? 'rtl' : 'ltr';
